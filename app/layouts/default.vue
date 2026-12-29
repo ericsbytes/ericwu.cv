@@ -1,107 +1,93 @@
 <template>
-	<div class="layout-container">
-		<AppSidebar />
-		<main class="layout-main">
-			<AppNavbar />
-			<slot />
-			<AppFooter />
-		</main>
-		<SpeedInsights />
-		<Analytics />
+	<div class="page">
+		<div class="left">
+			<main><slot /></main>
+			<SiteFooter />
+		</div>
+		<div class="pattern" />
 	</div>
 </template>
 
-<script setup lang="ts">
-	import AppSidebar from '~/components/AppSidebar.vue';
-	import AppNavbar from '~/components/AppNavbar.vue';
-	import AppFooter from '~/components/AppFooter.vue';
-	import { SpeedInsights } from '@vercel/speed-insights/nuxt';
-	import { Analytics } from '@vercel/analytics/nuxt';
-</script>
-
 <style scoped>
-	* {
-		margin: 0;
-		padding: 0;
-		box-sizing: border-box;
+	.page {
+		display: grid;
+		/* Beyond 960px of content, give the remaining width to the pattern. */
+		--inner-width: calc(100vw - 64px);
+		--pattern-width: max(
+			var(--inner-width) - 1056px,
+			clamp(var(--inner-width) * 0.3, var(--inner-width) - 816px, 560px)
+		);
+		grid-template-columns: minmax(0, 1fr) var(--pattern-width);
+		gap: 32px;
+		padding: 32px;
+		/* Count the scrollbar as part of the outer margin. */
+		padding-right: max(0px, 32px - (100vw - 100%));
 	}
 
-	:global(html) {
-		overflow: hidden;
-		height: 100vh;
-		width: 100vw;
-		margin: 0 !important;
-		padding: 0 !important;
-	}
-
-	:global(body) {
-		overflow: hidden;
-		height: 100vh;
-		width: 100vw;
-		margin: 0 !important;
-		padding: 0 !important;
-	}
-
-	/* Allow scrolling on mobile */
-	@media (max-width: 768px) {
-		:global(html),
-		:global(body) {
-			overflow: auto !important;
-			height: auto !important;
-		}
-	}
-
-	:global(#__nuxt) {
-		height: 100vh;
-		width: 100vw;
-	}
-
-	.layout-container {
-		min-height: 100vh;
-		height: 100vh;
-		width: 100vw;
-		background-color: #fafafc;
-		display: flex;
-		font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-			sans-serif;
-		color: #3a3b44;
-		overflow: hidden;
-	}
-
-	.layout-main {
-		flex: 1;
-		padding: 0;
-		margin-left: 148px;
-		height: 100vh;
-		overflow-y: auto;
-		overflow-x: hidden;
-		width: calc(100vw - 148px);
+	.left {
 		display: flex;
 		flex-direction: column;
+		min-height: calc(100vh - 64px);
+		padding: 32px;
 	}
 
-	/* Tablets */
-	@media (max-width: 1024px) {
-		.layout-main {
-			margin-left: 120px;
-			width: calc(100vw - 120px);
+	main {
+		container-type: inline-size;
+		flex: 1;
+	}
+
+	.pattern {
+		/* Each repeat contains two tiles in each direction. */
+		--tiles: 3;
+		background: url('/images/pattern.svg') 0 0 / calc(200% / var(--tiles)) auto;
+	}
+
+	@media (width > 960px) {
+		.pattern {
+			position: fixed;
+			inset: 32px auto 32px calc(100vw - 32px - var(--pattern-width));
+			width: var(--pattern-width);
 		}
 	}
 
-	/* Mobile landscape and small tablets */
-	@media (max-width: 768px) {
-		.layout-container {
-			height: auto !important;
+	@media (min-width: 1780px) {
+		.pattern {
+			--tiles: 4;
+		}
+	}
+
+	@media (min-width: 2020px) {
+		.pattern {
+			--tiles: 6;
+		}
+	}
+
+	@media (max-width: 960px) {
+		.page {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: 1fr auto;
+			gap: 0;
 			min-height: 100vh;
-			overflow: visible !important;
+			padding: 0;
 		}
 
-		.layout-main {
-			padding: 0;
-			margin-left: 0;
-			height: auto !important;
-			overflow: visible !important;
-			width: 100vw;
+		.left {
+			min-height: 0;
+			padding: 40px 32px;
+			width: min(100%, 784px);
+			margin-inline: auto;
+		}
+
+		/* One row of tiles, as a closing band. */
+		.pattern {
+			aspect-ratio: 6 / 1;
+			background-size: calc(100% / 3) auto;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.left {
+			padding: 32px 20px;
 		}
 	}
 </style>

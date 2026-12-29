@@ -3,6 +3,10 @@ export default defineNuxtConfig({
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
 	modules: ['@nuxt/eslint', '@nuxt/image', '@nuxtjs/sanity'],
+	css: ['~/assets/css/main.css'],
+	routeRules: {
+		'/resume': { redirect: { to: '/cv', statusCode: 301 } },
+	},
 	runtimeConfig: {
 		public: {
 			statsfmUserId: process.env.STATSFM_USER_ID,
@@ -22,21 +26,8 @@ export default defineNuxtConfig({
 	},
 	app: {
 		head: {
-			title: 'Eric Wu · Computer Scientist & Philosopher',
+			titleTemplate: '%s | Eric Wu',
 			link: [
-				{
-					rel: 'preconnect',
-					href: 'https://fonts.googleapis.com',
-				},
-				{
-					rel: 'preconnect',
-					href: 'https://fonts.gstatic.com',
-					crossorigin: '',
-				},
-				{
-					rel: 'stylesheet',
-					href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Space+Mono:wght@400&family=Merriweather:wght@400&display=swap',
-				},
 				// favicon served from /public/favicon.svg
 				{
 					rel: 'icon',
