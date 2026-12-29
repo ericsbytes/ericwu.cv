@@ -57,12 +57,12 @@
 
 	const thought = computed(() => data.value as Thought);
 
-	useSeoMeta({
-		title: () => thought.value.title,
-		description: () => thought.value.subtitle,
-		ogTitle: () => thought.value.title,
-		ogDescription: () => thought.value.subtitle,
-	});
+	useSiteSeo(() => ({
+		title: thought.value.title,
+		description: thought.value.subtitle || thought.value.title,
+		article: true,
+		cover: thought.value.image,
+	}));
 </script>
 
 <style scoped>

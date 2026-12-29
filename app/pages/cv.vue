@@ -108,12 +108,10 @@
 	];
 
 	const description = 'My professional and academic experience.';
-	useSeoMeta({
+	useSiteSeo(() => ({
 		title: 'CV',
 		description,
-		ogTitle: 'CV',
-		ogDescription: description,
-	});
+	}));
 </script>
 
 <style scoped>

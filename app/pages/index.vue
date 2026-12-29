@@ -54,12 +54,11 @@
 <script setup lang="ts">
 	const description =
 		"Eric Wu's personal website. Computer scientist, philosopher, designer, and tea enthusiast.";
-	useSeoMeta({
+	useSiteSeo(() => ({
 		title: '•ᴗ•',
 		description,
-		ogTitle: 'Eric Wu · Computer Scientist & Philosopher',
-		ogDescription: description,
-	});
+		shareTitle: 'Eric Wu · Computer Scientist & Philosopher',
+	}));
 
 	const { data: latestThought } = await useSanityQuery<ThoughtSummary>(
 		`*[_type == "thought"] | order(publishedAt desc)[0]{${thoughtSummaryFields}}`,

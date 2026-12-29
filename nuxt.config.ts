@@ -28,56 +28,13 @@ export default defineNuxtConfig({
 		head: {
 			titleTemplate: '%s | Eric Wu',
 			link: [
-				// favicon served from /public/favicon.svg
-				{
-					rel: 'icon',
-					type: 'image/svg+xml',
-					href: '/favicon.svg',
-				},
+				{ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+				{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2', sizes: 'any' },
 			],
 			meta: [
 				{
 					name: 'application-name',
 					content: process.env.SITE_NAME || 'Eric Wu',
-				},
-				{
-					name: 'description',
-					content:
-						"Eric Wu's personal website. Computer scientist, philosopher, designer, and tea enthusiast.",
-				},
-				{
-					property: 'og:title',
-					content: 'Eric Wu · Computer Scientist & Philosopher',
-				},
-				{
-					property: 'og:description',
-					content:
-						"Eric Wu's personal website. Computer scientist, philosopher, designer, and tea enthusiast.",
-				},
-				{
-					property: 'og:url',
-					content: 'https://ericwu.cv',
-				},
-				{
-					property: 'og:type',
-					content: 'website',
-				},
-				{
-					property: 'og:site_name',
-					content: 'Eric Wu',
-				},
-				{
-					name: 'twitter:card',
-					content: 'summary',
-				},
-				{
-					name: 'twitter:title',
-					content: 'Eric Wu · Computer Scientist & Philosopher',
-				},
-				{
-					name: 'twitter:description',
-					content:
-						"Eric Wu's personal website. Computer scientist, philosopher, designer, and tea enthusiast.",
 				},
 			],
 		},
