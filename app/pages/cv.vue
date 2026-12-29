@@ -9,7 +9,7 @@
 			</p>
 		</FaceSection>
 
-		<a href="/Eric_Wu_cv.pdf" download class="download highlight">
+		<a href="/Eric_Wu_cv.pdf" target="_blank" class="download highlight">
 			<img src="/images/download.svg" alt="" width="24" height="24" >
 			Download as PDF
 		</a>
