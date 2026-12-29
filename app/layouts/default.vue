@@ -72,29 +72,11 @@
 			width: min(100%, 784px);
 			margin-inline: auto;
 		}
-
-		/* One row of tiles, as a closing band. */
-		.pattern {
-			--columns: 6;
-			position: relative;
-			aspect-ratio: var(--columns) / 1;
-		}
-	}
-
-	/* Fewer tiles on narrow screens keeps each one large enough to tap. */
-	@media (max-width: 720px) {
-		.pattern {
-			--columns: 4;
-		}
 	}
 
 	@media (max-width: 480px) {
 		.left {
 			padding: 32px 20px;
-		}
-
-		.pattern {
-			--columns: 3;
 		}
 	}
 </style>

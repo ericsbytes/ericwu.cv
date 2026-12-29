@@ -10,7 +10,7 @@
 		</FaceSection>
 
 		<a href="/Eric_Wu_cv.pdf" target="_blank" class="download highlight">
-			<img src="/images/download.svg" alt="" width="24" height="24" >
+			<span class="download-icon" />
 			Download as PDF
 		</a>
 
@@ -138,11 +138,22 @@
 		/* The icon includes 4px of whitespace on its left edge. */
 		padding: 12px 18px 12px 14px;
 		border: 1px solid currentColor;
-		border-radius: 10px;
-		color: var(--clay);
+		color: var(--ink);
 		font-size: 18px;
 		font-weight: 500;
 		line-height: 24px;
+	}
+
+	.download:is(:hover, :focus-visible) {
+		color: var(--clay);
+	}
+
+	/* A mask, so the icon takes the button's text color. */
+	.download-icon {
+		width: 24px;
+		height: 24px;
+		background: currentColor;
+		mask: url('/images/download.svg') center / contain no-repeat;
 	}
 
 	.entry {
