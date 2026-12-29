@@ -68,7 +68,7 @@
 		aspect-ratio: 1;
 		/* Clipping keeps a turning tile's corners off its neighbours. */
 		overflow: hidden;
-		background: #f6f6f6;
+		background: var(--pattern-ground);
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
 	}
