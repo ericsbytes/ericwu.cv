@@ -2,8 +2,22 @@
 export default defineNuxtConfig({
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
-	modules: ['@nuxt/eslint', '@nuxt/image', '@nuxtjs/sanity'],
+	modules: [
+		'@nuxt/eslint',
+		'@nuxtjs/sanity',
+		'@vercel/analytics/nuxt',
+		'@vercel/speed-insights/nuxt',
+	],
 	css: ['~/assets/css/main.css'],
+	hooks: {
+		// Only draft previews need Sanity's editing overlay, so visitors
+		// shouldn't download it in the background.
+		'build:manifest': (manifest) => {
+			for (const [source, chunk] of Object.entries(manifest)) {
+				if (source.includes('visual-editing')) chunk.prefetch = false;
+			}
+		},
+	},
 	routeRules: {
 		'/resume': { redirect: { to: '/cv', statusCode: 301 } },
 	},
@@ -26,6 +40,7 @@ export default defineNuxtConfig({
 	},
 	app: {
 		head: {
+			htmlAttrs: { lang: 'en' },
 			titleTemplate: '%s | Eric Wu',
 			link: [
 				{ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },

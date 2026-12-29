@@ -78,7 +78,8 @@
 				items
 					.map(({ album }) => album)
 					.filter(album => album.image)
-					.slice(0, 10),
+					.slice(0, 10)
+					.map(album => ({ ...album, image: coverThumbnail(album.image) })),
 		},
 	);
 </script>
