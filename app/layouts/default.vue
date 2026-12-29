@@ -11,12 +11,13 @@
 <style scoped>
 	.page {
 		display: grid;
-		/* Beyond 960px of content, give the remaining width to the pattern. */
+		/* Aim for the existing column proportions before fitting whole tiles. */
 		--inner-width: calc(100vw - 64px);
-		--pattern-width: max(
+		--ideal-width: max(
 			var(--inner-width) - 1056px,
 			clamp(var(--inner-width) * 0.3, var(--inner-width) - 816px, 560px)
 		);
+		--pattern-width: var(--ideal-width);
 		grid-template-columns: minmax(0, 1fr) var(--pattern-width);
 		gap: 32px;
 		padding: 32px;
@@ -38,8 +39,8 @@
 
 	.pattern {
 		/* Each repeat contains two tiles in each direction. */
-		--tiles: 3;
-		background: url('/images/pattern.svg') 0 0 / calc(200% / var(--tiles)) auto;
+		background: url('/images/pattern.svg') 0 0;
+		background-size: calc(200% / var(--columns, 3)) auto;
 	}
 
 	@media (width > 960px) {
@@ -50,15 +51,15 @@
 		}
 	}
 
-	@media (min-width: 1780px) {
-		.pattern {
-			--tiles: 4;
-		}
-	}
-
-	@media (min-width: 2020px) {
-		.pattern {
-			--tiles: 6;
+	@supports (width: round(1px, 1px)) {
+		.page {
+			--pattern-height: max(1px, 100vh - 64px);
+			--ideal-tile: min(200px, var(--ideal-width) / 3);
+			/* tan(atan2(a, b)) divides two lengths into a unitless ratio. */
+			--rows: max(1, round(nearest, tan(atan2(var(--pattern-height), var(--ideal-tile))), 1));
+			--tile: calc(var(--pattern-height) / var(--rows));
+			--columns: round(nearest, tan(atan2(var(--ideal-width), var(--tile))), 1);
+			--pattern-width: calc(var(--tile) * var(--columns));
 		}
 	}
 

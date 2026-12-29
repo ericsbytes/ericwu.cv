@@ -2,7 +2,7 @@
 	<div class="content">
 		<PageHeader title="Projects" />
 		<FaceSection>
-			<template #face>(•ᴗ•)っ</template>
+			<template #face>(๑ᵔ⤙ᵔ๑)</template>
 			<p class="intro">A few things I’ve built.</p>
 		</FaceSection>
 
