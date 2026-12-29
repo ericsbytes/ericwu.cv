@@ -23,7 +23,7 @@
 	const grid = useTemplateRef<HTMLElement>('grid');
 	const columns = ref(1);
 	const rows = ref(1);
-	/* Shared, so turned cells stay turned across layouts and the error page. */
+	/* Shared, so the band on small screens looks the same on every page. */
 	const turns = useState<Record<string, number>>('pattern-turns', () => ({}));
 
 	const cells = computed(() =>
@@ -42,6 +42,11 @@
 		/* Ignore a sliver of a row caused by subpixel rounding. */
 		rows.value = Math.ceil(area.height / size - 0.02);
 	}
+
+	/* The larger desktop grids differ between layouts, so each starts fresh. */
+	onBeforeMount(() => {
+		if (window.matchMedia('(width > 960px)').matches) turns.value = {};
+	});
 
 	let observer: ResizeObserver;
 	onMounted(() => {
