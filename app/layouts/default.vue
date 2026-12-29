@@ -4,7 +4,7 @@
 			<main><slot /></main>
 			<SiteFooter />
 		</div>
-		<div class="pattern" />
+		<PatternGrid class="pattern" />
 	</div>
 </template>
 
@@ -35,12 +35,6 @@
 	main {
 		container-type: inline-size;
 		flex: 1;
-	}
-
-	.pattern {
-		/* Each repeat contains two tiles in each direction. */
-		background: url('/images/pattern.svg') 0 0;
-		background-size: calc(200% / var(--columns, 3)) auto;
 	}
 
 	@media (width > 960px) {
@@ -81,14 +75,26 @@
 
 		/* One row of tiles, as a closing band. */
 		.pattern {
-			aspect-ratio: 6 / 1;
-			background-size: calc(100% / 3) auto;
+			--columns: 6;
+			position: relative;
+			aspect-ratio: var(--columns) / 1;
+		}
+	}
+
+	/* Fewer tiles on narrow screens keeps each one large enough to tap. */
+	@media (max-width: 720px) {
+		.pattern {
+			--columns: 4;
 		}
 	}
 
 	@media (max-width: 480px) {
 		.left {
 			padding: 32px 20px;
+		}
+
+		.pattern {
+			--columns: 3;
 		}
 	}
 </style>
