@@ -23,7 +23,8 @@
 	const grid = useTemplateRef<HTMLElement>('grid');
 	const columns = ref(1);
 	const rows = ref(1);
-	const turns = ref<Record<string, number>>({});
+	/* Shared, so turned cells stay turned across layouts and the error page. */
+	const turns = useState<Record<string, number>>('pattern-turns', () => ({}));
 
 	const cells = computed(() =>
 		Array.from({ length: columns.value * rows.value }, (_, index) => {
@@ -78,5 +79,27 @@
 		background-image: url('/images/pattern.svg');
 		background-size: 200%;
 		transition: rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	/* On small screens the grid is one row of tiles, as a closing band. */
+	@media (max-width: 960px) {
+		.grid {
+			--columns: 6;
+			position: relative;
+			aspect-ratio: var(--columns) / 1;
+		}
+	}
+
+	/* Fewer tiles on narrow screens keeps each one large enough to tap. */
+	@media (max-width: 720px) {
+		.grid {
+			--columns: 4;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.grid {
+			--columns: 3;
+		}
 	}
 </style>
