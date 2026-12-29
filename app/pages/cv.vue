@@ -142,7 +142,6 @@
 		font-size: 18px;
 		font-weight: 500;
 		line-height: 24px;
-		transition: color 140ms ease-out, background-size 140ms ease-out;
 	}
 
 	.download:is(:hover, :focus-visible) {
