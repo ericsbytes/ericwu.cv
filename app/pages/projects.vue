@@ -64,6 +64,7 @@
 	.intro {
 		margin-top: 16px;
 		color: var(--ink);
+		font-weight: 500;
 	}
 
 	.summary {

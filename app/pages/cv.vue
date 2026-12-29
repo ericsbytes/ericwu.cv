@@ -126,6 +126,7 @@
 		max-width: 720px;
 		margin-top: 16px;
 		color: var(--ink);
+		font-weight: 500;
 	}
 
 	.download {
