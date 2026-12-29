@@ -48,12 +48,10 @@
 	];
 
 	const description = 'Projects in computer science and more.';
-	useSeoMeta({
+	useSiteSeo(() => ({
 		title: 'Projects',
 		description,
-		ogTitle: 'Projects',
-		ogDescription: description,
-	});
+	}));
 </script>
 
 <style scoped>

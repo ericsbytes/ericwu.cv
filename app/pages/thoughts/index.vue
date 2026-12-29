@@ -22,12 +22,10 @@
 	);
 
 	const description = 'A collection of thoughts from a philosophy student.';
-	useSeoMeta({
+	useSiteSeo(() => ({
 		title: 'Thoughts',
 		description,
-		ogTitle: 'Thoughts',
-		ogDescription: description,
-	});
+	}));
 </script>
 
 <style scoped>
