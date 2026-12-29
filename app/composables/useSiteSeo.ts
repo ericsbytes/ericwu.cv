@@ -15,7 +15,7 @@ export function useSiteSeo(getPage: () => PagePreview) {
 	const description = computed(() => page.value.description);
 	const image = computed(() => page.value.cover
 		? `${page.value.cover}?w=1200&h=630&fit=crop&fm=jpg`
-		: `${origin}/images/share.png`,
+		: `${origin}/images/share.png?v=2`,
 	);
 
 	useHead(() => ({

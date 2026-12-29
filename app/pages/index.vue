@@ -57,7 +57,7 @@
 	useSiteSeo(() => ({
 		title: '•ᴗ•',
 		description,
-		shareTitle: 'Eric Wu · Computer Scientist & Philosopher',
+		shareTitle: 'Eric Wu',
 	}));
 
 	const { data: latestThought } = await useSanityQuery<ThoughtSummary>(
