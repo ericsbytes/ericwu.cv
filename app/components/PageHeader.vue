@@ -1,7 +1,7 @@
 <template>
 	<header class="header">
 		<NuxtLink to="/" class="wordmark" aria-label="Eric Wu, home">
-			<span aria-hidden="true">E5U</span>
+			<span aria-hidden="true">EHW</span>
 		</NuxtLink>
 		<h1 v-if="title" class="title">{{ title }}</h1>
 		<nav v-if="!compact" class="pages" aria-label="Pages">
