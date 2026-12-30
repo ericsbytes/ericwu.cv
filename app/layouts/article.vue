@@ -10,7 +10,8 @@
 		display: flex;
 		flex-direction: column;
 		min-height: 100vh;
-		padding: 64px;
+		--page-inset: 64px;
+		padding: var(--page-inset);
 	}
 
 	main {
@@ -28,13 +29,15 @@
 
 	@media (max-width: 960px) {
 		.page {
-			padding: 40px 32px;
+			--page-inset: 32px;
+			padding: 40px var(--page-inset);
 		}
 	}
 
 	@media (max-width: 480px) {
 		.page {
-			padding: 32px 20px;
+			--page-inset: 20px;
+			padding: 32px var(--page-inset);
 		}
 	}
 </style>
