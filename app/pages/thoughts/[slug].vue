@@ -23,18 +23,26 @@
 				class="cover"
 			>
 			<div class="body">
-				<SanityContent :value="thought.body" />
+				<SanityContent :value="thought.body" :components="bodyComponents" />
 			</div>
 		</article>
 	</div>
 </template>
 
 <script setup lang="ts">
+	import { SideNote } from '#components';
+
 	definePageMeta({ layout: 'article' });
+
+	interface Note {
+		_type: string;
+		_key: string;
+		text: { _type: string }[];
+	}
 
 	interface Thought extends ThoughtSummary {
 		image: string | null;
-		body: { _type: string }[];
+		body: { _type: string; children: Note[] }[];
 	}
 
 	const { slug } = useRoute().params;
@@ -56,6 +64,23 @@
 	}
 
 	const thought = computed(() => data.value as Thought);
+
+	const noteKeys = computed(() =>
+		thought.value.body
+			.flatMap(block => block.children)
+			.filter(child => child._type === 'note')
+			.map(note => note._key),
+	);
+
+	const bodyComponents = {
+		types: {
+			note: ({ value }: { value: Note }) =>
+				h(SideNote, {
+					number: noteKeys.value.indexOf(value._key) + 1,
+					text: value.text,
+				}),
+		},
+	};
 
 	useSiteSeo(() => ({
 		title: thought.value.title,
@@ -123,6 +148,8 @@
 	}
 
 	.body {
+		/* Keeps the last side note above the end of the page. */
+		display: flow-root;
 		overflow-wrap: anywhere;
 		line-height: 1.55;
 	}
@@ -133,8 +160,9 @@
 	}
 
 	.body :deep(blockquote) {
+		--indent: clamp(16px, 3vw, 30px);
 		border-left: 2px solid var(--fog);
-		padding-inline: clamp(16px, 3vw, 30px);
+		padding-inline: var(--indent);
 	}
 
 	.body :deep(a) {
